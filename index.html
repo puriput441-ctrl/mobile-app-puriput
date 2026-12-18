@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Recipe Vault — ระบบจัดเก็บและจัดการสูตรอาหารแบบ Mobile-First (Frontend Prototype)" />
+  <title>Recipe Vault — คลังสูตรอาหาร</title>
+
+  <!-- Google Fonts: IBM Plex Sans Thai, Playfair Display & Courier Prime for Vintage Analog / Retro Film aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular CSS (Design System -> Base -> Layout -> Views) -->
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/views.css" />
+</head>
+<body>
+  <!-- Subtle Analog 35mm Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <div id="app" class="app-shell">
+    <!-- Global Mock/Demo Environment Notice -->
+    <div class="demo-banner" role="status" aria-live="polite">
+      <span class="demo-banner__badge">DEMO MODE</span>
+      <span class="demo-banner__text">
+        ต้นแบบ Frontend (ข้อมูลจำลองในหน่วยความจำเท่านั้น ยังไม่เชื่อมต่อ PHP / Database จริง)
+      </span>
+    </div>
+
+    <!-- Top App Header (adapts for Mobile & Desktop) -->
+    <header id="appHeader" class="app-header">
+      <div class="app-header__inner">
+        <div class="app-header__left">
+          <a href="#home" class="brand" data-nav="home" aria-label="กลับหน้าหลัก Recipe Vault">
+            <span class="brand__icon" aria-hidden="true">🍳</span>
+            <span class="brand__title">Recipe Vault</span>
+          </a>
+        </div>
+
+        <!-- Desktop Top Nav (hidden on mobile; Bottom Nav is used on mobile) -->
+        <nav class="desktop-nav" aria-label="เมนูหลักเดสก์ท็อป">
+          <button type="button" class="desktop-nav__btn" data-nav="home">
+            <span aria-hidden="true">🏠</span> หน้าหลัก
+          </button>
+          <button type="button" class="desktop-nav__btn" data-nav="add">
+            <span aria-hidden="true">➕</span> เพิ่มสูตร
+          </button>
+          <button type="button" class="desktop-nav__btn" data-nav="shopping">
+            <span aria-hidden="true">🛒</span> ซื้อของ
+            <span class="nav-badge" id="desktopShoppingBadge" hidden>0</span>
+          </button>
+        </nav>
+
+        <div class="app-header__right">
+          <button
+            type="button"
+            id="headerProfileBtn"
+            class="profile-pill"
+            data-nav="profile"
+            aria-label="โปรไฟล์และการตั้งค่า"
+          >
+            <span class="profile-pill__avatar" id="headerAvatar">HC</span>
+            <span class="profile-pill__name" id="headerUserName">โปรไฟล์</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Mount -->
+    <main id="mainContent" class="app-main" tabindex="-1">
+      <!-- Views are rendered dynamically by assets/js/views.js -->
+    </main>
+
+    <!-- Mobile-First Bottom Navigation Bar (Thumb Zone) -->
+    <nav id="bottomNav" class="bottom-nav" aria-label="เมนูหลักมือถือ">
+      <button type="button" class="bottom-nav__item" data-nav="home">
+        <span class="bottom-nav__icon" aria-hidden="true">🏠</span>
+        <span class="bottom-nav__label">หน้าหลัก</span>
+      </button>
+      <button type="button" class="bottom-nav__item" data-nav="add">
+        <span class="bottom-nav__icon" aria-hidden="true">➕</span>
+        <span class="bottom-nav__label">เพิ่มสูตร</span>
+      </button>
+      <button type="button" class="bottom-nav__item" data-nav="shopping">
+        <span class="bottom-nav__icon-wrap">
+          <span class="bottom-nav__icon" aria-hidden="true">🛒</span>
+          <span class="nav-badge" id="mobileShoppingBadge" hidden>0</span>
+        </span>
+        <span class="bottom-nav__label">ซื้อของ</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Reusable Modal Container -->
+  <div id="modalBackdrop" class="modal-backdrop" hidden aria-hidden="true">
+    <div
+      id="modalDialog"
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <button type="button" id="modalCloseBtn" class="icon-btn" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Vanilla JS Modules (loaded in dependency order; works on both HTTP & file://) -->
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/validation.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/views.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
